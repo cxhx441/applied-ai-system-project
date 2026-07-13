@@ -23,9 +23,17 @@ Some prompts to answer:
 
 - What features does each `Song` use in your system
   - For example: genre, mood, energy, tempo
+We're going to use all except ID and song name: artist,genre,mood,energy,tempo_bpm,valence,danceability,acousticness
+
 - What information does your `UserProfile` store
+favorite_genre, favorite_mood, target_tempo, target_danceability, target_energy, target_valence, target_danceability, and target_acousticness.
+
 - How does your `Recommender` compute a score for each song
-- How do you choose which songs to recommend
+favorite genre matching gets a +3, favorite_mood matching gets a +2, all other metrics get a + ( 1 * (1-d) ) where d is the absolute difference between the target and songs value. bpm gets a log adjustment then normalized to 0-1 to account for 40-50bpm vs 190-200 bpm being perceived as hugely difference.
+The bias here is that genre and mood are greatly prioritized even if the other elements are on point.
+
+- How do you choose which songs to recommend,
+after scoring as noted above, the songs with the 3 highest scores are recommneded.
 
 You can include a simple diagram or bullet list if helpful.
 
