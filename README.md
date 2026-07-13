@@ -246,10 +246,7 @@ Because: energy closeness (+0.97); valence closeness (+0.33); danceability close
 ## Experiments You Tried
 
 Use this section to document the experiments you ran. For example:
-
-- What happened when you changed the weight on genre from 2.0 to 0.5
-- What happened when you added tempo or valence to the score
-- How did your system behave for different types of users
+When removing the "Mood" matching portion, the results were not just different, they were wrong. Songs with moods not matching the user's preference were being recommended higher than those with matching moods and similar other metrics to the targets.
 
 ---
 
