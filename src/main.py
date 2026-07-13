@@ -19,16 +19,20 @@ def main() -> None:
     # Categorical keys (genre, mood) are exact-match targets; numeric keys
     # (target_*) are "closer is better" targets, not just higher-is-better.
     user_prefs = {
-        "favorite_genre": "lofi",
-        "favorite_mood": "chill",
-        "target_energy": 0.40,
-        "target_valence": 0.60,
-        "target_danceability": 0.60,
-        "target_acousticness": 0.75,
-        "target_tempo_bpm": 78,
+       "favorite_genre": "pop",
+        "favorite_mood": "happy",
+        "target_energy": 0.80,
+        "target_valence": 0.85,
+        "target_danceability": 0.80,
+        "target_acousticness": 0.15,
+        "target_tempo_bpm": 120,
     }
 
     recommendations = recommend_songs(user_prefs, songs, k=5)
+
+    print("\nUser profile:\n")
+    for key, value in user_prefs.items():
+        print(f"  {key}: {value}")
 
     print("\nTop recommendations:\n")
     for rec in recommendations:

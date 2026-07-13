@@ -79,12 +79,35 @@ You can add more tests in `tests/test_recommender.py`.
 Paste a sample of your recommender's output here as a text block so a reader can see what it produces:
 
 ```
-# e.g.:
-# User profile: genre=indie, mood=chill, energy=low
-# Recommendations:
-#   1. ...
-#   2. ...
-#   3. ...
+Loading songs...
+20 songs loaded.
+
+User profile:
+
+  favorite_genre: pop
+  favorite_mood: happy
+  target_energy: 0.8
+  target_valence: 0.85
+  target_danceability: 0.8
+  target_acousticness: 0.15
+  target_tempo_bpm: 120
+
+Top recommendations:
+
+Sunrise City - Score: 9.91
+Because: genre match (+3.0); mood match (+2.0); energy closeness (+0.98); valence closeness (+0.99); danceability closeness (+0.99); acousticness closeness (+0.97); tempo closeness (+0.98)
+
+Gym Hero - Score: 7.52
+Because: genre match (+3.0); energy closeness (+0.87); valence closeness (+0.92); danceability closeness (+0.92); acousticness closeness (+0.90); tempo closeness (+0.91)
+
+Rooftop Lights - Score: 6.67
+Because: mood match (+2.0); energy closeness (+0.96); valence closeness (+0.96); danceability closeness (+0.98); acousticness closeness (+0.80); tempo closeness (+0.97)
+
+Bass Cathedral - Score: 4.51
+Because: energy closeness (+0.85); valence closeness (+0.97); danceability closeness (+0.87); acousticness closeness (+0.88); tempo closeness (+0.94)
+
+Velcro Heart - Score: 4.41
+Because: energy closeness (+0.88); valence closeness (+0.87); danceability closeness (+0.95); acousticness closeness (+0.85); tempo closeness (+0.86)
 ```
 
 **Screenshot or video** *(optional)*: <!-- Insert a screenshot or demo video link here -->

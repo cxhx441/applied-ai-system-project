@@ -5,10 +5,7 @@ from dataclasses import dataclass
 
 @dataclass
 class Song:
-    """
-    Represents a song and its attributes.
-    Required by tests/test_recommender.py
-    """
+    """Represents a song and its attributes."""
     id: int
     title: str
     artist: str
@@ -22,10 +19,7 @@ class Song:
 
 @dataclass
 class UserProfile:
-    """
-    Represents a user's taste preferences.
-    Required by tests/test_recommender.py
-    """
+    """Represents a user's taste preferences."""
     favorite_genre: str
     favorite_mood: str
     target_energy: float
@@ -35,10 +29,7 @@ class UserProfile:
     target_tempo_bpm: float
 
 class Recommender:
-    """
-    OOP implementation of the recommendation logic.
-    Required by tests/test_recommender.py
-    """
+    """OOP implementation of the recommendation logic."""
     def __init__(self, songs: List[Song]):
         self.songs = songs
 
@@ -51,10 +42,7 @@ class Recommender:
         return "Explanation placeholder"
 
 def load_songs(csv_path: str) -> List[Dict]:
-    """
-    Loads songs from a CSV file.
-    Required by src/main.py
-    """
+    """Loads songs from a CSV file into a list of dicts."""
     songs = []
     with open(csv_path, newline="") as f:
         print("Loading songs...")
@@ -78,18 +66,7 @@ def load_songs(csv_path: str) -> List[Dict]:
 def score_song(
     user_prefs: Dict, song: Dict, tempo_range: Tuple[float, float] = (0.0, 0.0)
 ) -> Tuple[float, List[str]]:
-    """
-    Scores a single song against user preferences.
-    Required by recommend_songs() and src/main.py
-
-    Weighting recipe:
-      - favorite_genre match: +3
-      - favorite_mood match:  +2
-      - energy/valence/danceability/acousticness: +1 * (1 - |diff|)
-      - tempo_bpm: +1 * (1 - normalized log-distance), since a 10bpm gap
-        near 40bpm is perceived as a much bigger change than the same
-        10bpm gap near 200bpm
-    """
+    """Scores a song against user preferences (genre +3, mood +2, audio features by closeness) and returns (score, reasons)."""
     score = 0.0
     reasons = []
 
@@ -128,10 +105,7 @@ def score_song(
     return score, reasons
 
 def recommend_songs(user_prefs: Dict, songs: List[Dict], k: int = 5) -> List[Tuple[Dict, float, str]]:
-    """
-    Functional implementation of the recommendation logic.
-    Required by src/main.py
-    """
+    """Scores every song, sorts by score descending, and returns the top k."""
     tempos = [song["tempo_bpm"] for song in songs]
     tempo_range = (min(tempos), max(tempos)) if tempos else (0.0, 0.0)
 
