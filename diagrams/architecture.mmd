@@ -1,0 +1,28 @@
+flowchart TD
+    SONGS[data/songs.csv] --> LOAD[load_songs]
+    LOAD --> SCORE["recommend_songs / score_song\n(src/recommender.py)"]
+    PROFILES["PROFILES\n(src/main.py)"] --> SCORE
+
+    SCORE --> RESULTS["top-k scored songs for this profile"]
+
+    KNOWLEDGE[data/knowledge.md] --> RETRIEVE
+    RESULTS --> RETRIEVE["retriever.retrieve(genre, mood)\nfor every song\n(src/retriever.py)"]
+
+    RETRIEVE --> BUDGET{"gemini_client passed for\nthis profile? (main.py only\npasses it for the first profile)"}
+
+    BUDGET -- yes --> BATCH["batch top BATCH_SIZE songs\n(scores + reasons + snippets)"]
+    BATCH --> GEMINI["GeminiClient.explain_recommendations\n(one call, src/llm_client.py)"]
+
+    GEMINI -- "call succeeds, JSON parses" --> PERTITLE{"explanation present\nfor this song's title?"}
+    PERTITLE -- yes --> LLMTEXT["LLM-grounded explanation"]
+    PERTITLE -- no --> FALLBACK["fallback: template reasons text"]
+    GEMINI -- "exception / empty / invalid JSON" --> FALLBACK
+
+    BUDGET -- no --> FALLBACK
+    BUDGET -- "yes, but song outside batch" --> FALLBACK
+
+    LLMTEXT --> OUTPUT["print to CLI"]
+    FALLBACK --> OUTPUT
+
+    LLMTEXT --> LOG[logs/run.log]
+    FALLBACK --> LOG
